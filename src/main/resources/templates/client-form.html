@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Client Form | Clientora</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            padding: 40px 20px;
+            color: #172033;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.06);
+        }
+
+        h1 {
+            color: #4f46e5;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #64748b;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin: 18px 0 8px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #dbe1ea;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            background: #4f46e5;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #3730a3;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            color: #4f46e5;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1 th:text="${client.id != null ? 'Edit Client' : 'Add New Client'}">
+        Add New Client
+    </h1>
+
+    <p>Enter client information below.</p>
+
+    <form th:action="${client.id != null
+                ? '/clients/update/' + client.id
+                : '/clients/save'}"
+          th:object="${client}"
+          method="post">
+
+        <label>Full Name</label>
+        <input type="text"
+               th:field="*{name}"
+               placeholder="Enter full name"
+               required>
+
+        <label>Email Address</label>
+        <input type="email"
+               th:field="*{email}"
+               placeholder="Enter email address"
+               required>
+
+        <label>Phone Number</label>
+        <input type="tel"
+               th:field="*{phone}"
+               placeholder="Enter phone number"
+               required>
+
+        <label>Status</label>
+        <select th:field="*{status}">
+            <option value="Active">Active</option>
+            <option value="Inactive">Inactive</option>
+        </select>
+
+        <button type="submit"
+                th:text="${client.id != null ? 'Update Client' : 'Save Client'}">
+            Save Client
+        </button>
+
+    </form>
+
+    <a href="/clients" class="back">← Back to Clients</a>
+
+</div>
+
+</body>
+</html>
