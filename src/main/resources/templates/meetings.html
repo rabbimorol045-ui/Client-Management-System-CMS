@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Meetings | Clientora</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            margin: 0;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        h1 {
+            color: #1e293b;
+        }
+
+        p {
+            color: #64748b;
+        }
+
+        .meeting-box {
+            padding: 20px;
+            background: #f1f5f9;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            color: white;
+            background: #2563eb;
+            padding: 10px 18px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Meeting Management</h1>
+
+    <p>
+        Welcome,
+        <strong th:text="${userName}">User</strong>
+    </p>
+
+    <div class="meeting-box">
+        <h3>My Meetings</h3>
+        <p>No meetings scheduled yet.</p>
+    </div>
+
+    <a th:href="@{/dashboard}">Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

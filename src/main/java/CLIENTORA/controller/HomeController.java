@@ -2,6 +2,7 @@
 package CLIENTORA.controller;
 
 import CLIENTORA.model.User;
+import CLIENTORA.model.Client;
 import CLIENTORA.repository.ClientRepository;
 import CLIENTORA.repository.UserRepository;
 
@@ -11,7 +12,6 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 
 import java.util.List;
-import CLIENTORA.model.Client;
 
 @Controller
 public class HomeController {
@@ -64,5 +64,56 @@ public class HomeController {
         model.addAttribute("inactiveClients", inactiveClients);
 
         return "dashboard";
+    }
+
+    // Projects Page
+    @GetMapping("/projects")
+    public String projects(
+            Authentication authentication,
+            Model model) {
+
+        User user = userRepository.findByEmail(authentication.getName())
+                .orElseThrow(() ->
+                        new IllegalStateException("User not found"));
+
+        model.addAttribute("user", user);
+        model.addAttribute("userName", user.getName());
+        model.addAttribute("userEmail", user.getEmail());
+
+        return "projects";
+    }
+
+    // Meetings Page
+    @GetMapping("/meetings")
+    public String meetings(
+            Authentication authentication,
+            Model model) {
+
+        User user = userRepository.findByEmail(authentication.getName())
+                .orElseThrow(() ->
+                        new IllegalStateException("User not found"));
+
+        model.addAttribute("user", user);
+        model.addAttribute("userName", user.getName());
+        model.addAttribute("userEmail", user.getEmail());
+
+        return "meetings";
+    }
+
+    // Settings Page
+    @GetMapping("/settings")
+    public String settings(
+            Authentication authentication,
+            Model model) {
+
+        User user = userRepository.findByEmail(authentication.getName())
+                .orElseThrow(() ->
+                        new IllegalStateException("User not found"));
+
+        model.addAttribute("user", user);
+        model.addAttribute("userName", user.getName());
+        model.addAttribute("userEmail", user.getEmail());
+
+        return "settings";
     }
 }

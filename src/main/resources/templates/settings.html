@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Account Settings | Clientora</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            margin: 0;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        h1 {
+            color: #1e293b;
+        }
+
+        .profile-box {
+            background: #f1f5f9;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .info {
+            margin: 15px 0;
+            color: #475569;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            color: white;
+            background: #2563eb;
+            padding: 10px 18px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Account Settings</h1>
+
+    <p>Manage your Clientora account information.</p>
+
+    <div class="profile-box">
+
+        <h3>Profile Information</h3>
+
+        <div class="info">
+            <strong>Name:</strong>
+            <span th:text="${userName}">User</span>
+        </div>
+
+        <div class="info">
+            <strong>Email:</strong>
+            <span th:text="${userEmail}">user@email.com</span>
+        </div>
+
+    </div>
+
+    <a th:href="@{/dashboard}">Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>
