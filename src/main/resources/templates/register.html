@@ -6,12 +6,39 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Create Account | Clientora</title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
     <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --bg: #f4f6fc;
+            --card: #ffffff;
+            --text: #172033;
+            --muted: #7b8498;
+            --border: #e7eaf2;
+            --input: #f8f9fc;
+            --shadow: 0 25px 70px rgba(35, 42, 85, .10);
+        }
+
+        [data-theme="dark"] {
+            --bg: #0b1020;
+            --card: #151e32;
+            --text: #f1f5f9;
+            --muted: #9ba8bd;
+            --border: #303b53;
+            --input: #10192b;
+            --shadow: 0 25px 70px rgba(0,0,0,.35);
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: Arial, sans-serif;
+            font-family: 'Inter', sans-serif;
         }
 
         body {
@@ -19,128 +46,506 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            background: #f5f7fb;
+            padding: 35px 18px;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            position: relative;
+            transition: background .3s, color .3s;
         }
 
-        .register-box {
+        body::before,
+        body::after {
+            content: "";
+            position: fixed;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: .15;
+            pointer-events: none;
+        }
+
+        body::before {
+            background: #6366f1;
+            top: -130px;
+            left: -100px;
+        }
+
+        body::after {
+            background: #a855f7;
+            right: -100px;
+            bottom: -130px;
+        }
+
+        .register-wrapper {
             width: 100%;
-            max-width: 420px;
-            background: white;
-            padding: 40px;
-            border-radius: 16px;
-            box-shadow: 0 10px 35px rgba(0,0,0,0.08);
+            max-width: 465px;
+            position: relative;
+            z-index: 1;
+            animation: slideUp .7s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* BRAND */
+
+        .brand {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .brand-icon {
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+            border-radius: 17px;
+            color: white;
+            font-size: 24px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            box-shadow: 0 10px 25px rgba(99,102,241,.3);
         }
 
         .logo {
-            text-align: center;
-            font-size: 28px;
-            font-weight: bold;
-            color: #4f46e5;
-            margin-bottom: 10px;
+            font-size: 30px;
+            font-weight: 800;
+            letter-spacing: -1.5px;
+            color: var(--text);
         }
 
-        h2 {
-            text-align: center;
-            margin-bottom: 10px;
-            color: #172033;
+        .logo span {
+            color: var(--primary);
+        }
+
+        .brand p {
+            color: var(--muted);
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            margin-top: 6px;
+            font-weight: 600;
+        }
+
+        /* CARD */
+
+        .register-box {
+            width: 100%;
+            padding: 38px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(20px);
+        }
+
+        .heading {
+            margin-bottom: 27px;
+        }
+
+        .heading h2 {
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: -.8px;
+            margin-bottom: 9px;
+            color: var(--text);
         }
 
         .subtitle {
-            text-align: center;
-            color: #64748b;
-            margin-bottom: 25px;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
         }
 
-        input {
+        /* FORM */
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 9px;
+            color: var(--text);
+        }
+
+        .input-box {
+            position: relative;
+        }
+
+        .input-box .field-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 14px;
+            color: var(--muted);
+            pointer-events: none;
+        }
+
+        .input-box input {
             width: 100%;
-            padding: 14px;
-            margin-bottom: 16px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
+            height: 51px;
+            padding: 0 45px;
+            border: 1px solid var(--border);
+            border-radius: 11px;
             outline: none;
-            font-size: 15px;
+            background: var(--input);
+            color: var(--text);
+            font-size: 13px;
+            transition: .25s;
         }
 
-        input:focus {
-            border-color: #4f46e5;
+        .input-box input::placeholder {
+            color: #9ba5b5;
         }
 
-        button {
-            width: 100%;
-            padding: 14px;
-            background: #4f46e5;
-            color: white;
-            border: none;
-            border-radius: 8px;
-            font-size: 16px;
-            font-weight: bold;
+        .input-box input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(99,102,241,.10);
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--muted);
             cursor: pointer;
+            font-size: 14px;
         }
 
-        button:hover {
-            background: #3730a3;
+        .password-toggle:hover {
+            color: var(--primary);
         }
+
+        /* ERROR */
 
         .error {
-            color: #dc2626;
-            text-align: center;
-            margin-bottom: 15px;
+            padding: 12px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            color: #ef4444;
+            background: rgba(239,68,68,.08);
+            border: 1px solid rgba(239,68,68,.2);
+            font-size: 12px;
         }
+
+        /* BUTTON */
+
+        .create-btn {
+            width: 100%;
+            height: 52px;
+            margin-top: 5px;
+            border: none;
+            border-radius: 11px;
+            background: linear-gradient(135deg, #6366f1, #7c3aed);
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(99,102,241,.22);
+            transition: .3s;
+        }
+
+        .create-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 26px rgba(99,102,241,.32);
+        }
+
+        .create-btn:active {
+            transform: scale(.98);
+        }
+
+        .create-btn i {
+            margin-left: 8px;
+        }
+
+        /* LOGIN */
 
         .login-link {
             text-align: center;
-            margin-top: 22px;
-            color: #64748b;
+            margin-top: 25px;
+            font-size: 12px;
+            color: var(--muted);
         }
 
         .login-link a {
-            color: #4f46e5;
+            color: var(--primary);
             text-decoration: none;
-            font-weight: bold;
+            font-weight: 700;
+            margin-left: 4px;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        /* SECURITY */
+
+        .security-note {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 23px;
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .security-note i {
+            color: #10b981;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 24px;
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 480px) {
+            body {
+                padding: 25px 14px;
+            }
+
+            .register-box {
+                padding: 28px 21px;
+                border-radius: 17px;
+            }
+
+            .heading h2 {
+                font-size: 23px;
+            }
+
+            .logo {
+                font-size: 27px;
+            }
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+            }
         }
     </style>
 </head>
 
 <body>
 
-<div class="register-box">
+<div class="register-wrapper">
 
-    <div class="logo">Clientora.</div>
+    <!-- BRAND -->
+    <div class="brand">
 
-    <h2>Create Account</h2>
+        <div class="brand-icon">
+            <i class="fa-solid fa-layer-group"></i>
+        </div>
 
-    <p class="subtitle">Start managing your clients smarter.</p>
+        <div class="logo">Clientora<span>.</span></div>
 
-    <p class="error" th:if="${error}" th:text="${error}"></p>
+        <p>SMARTER CLIENT MANAGEMENT</p>
 
-    <form th:action="@{/register}" th:object="${user}" method="post">
+    </div>
 
-        <input type="text"
-               th:field="*{name}"
-               placeholder="Full Name"
-               required>
+    <!-- REGISTER CARD -->
+    <div class="register-box">
 
-        <input type="email"
-               th:field="*{email}"
-               placeholder="Email Address"
-               required>
+        <div class="heading">
+            <h2>Create your account</h2>
+            <p class="subtitle">
+                Start managing your clients smarter with Clientora.
+            </p>
+        </div>
 
-        <input type="password"
-               th:field="*{password}"
-               placeholder="Password"
-               minlength="8"
-               required>
+        <!-- ERROR MESSAGE -->
+        <p class="error"
+           th:if="${error}"
+           th:text="${error}">
+        </p>
 
-        <button type="submit">Create Account</button>
+        <!-- FORM -->
+        <form th:action="@{/register}"
+              th:object="${user}"
+              method="post">
 
-    </form>
+            <!-- NAME -->
+            <div class="form-group">
 
-    <div class="login-link">
-        Already have an account?
-        <a th:href="@{/login}">Login</a>
+                <label for="name">Full Name</label>
+
+                <div class="input-box">
+
+                    <i class="fa-regular fa-user field-icon"></i>
+
+                    <input type="text"
+                           id="name"
+                           th:field="*{name}"
+                           placeholder="Enter your full name"
+                           autocomplete="name"
+                           required>
+
+                </div>
+
+            </div>
+
+            <!-- EMAIL -->
+            <div class="form-group">
+
+                <label for="email">Email Address</label>
+
+                <div class="input-box">
+
+                    <i class="fa-regular fa-envelope field-icon"></i>
+
+                    <input type="email"
+                           id="email"
+                           th:field="*{email}"
+                           placeholder="Enter your email address"
+                           autocomplete="email"
+                           required>
+
+                </div>
+
+            </div>
+
+            <!-- PASSWORD -->
+            <div class="form-group">
+
+                <label for="password">Password</label>
+
+                <div class="input-box">
+
+                    <i class="fa-solid fa-lock field-icon"></i>
+
+                    <input type="password"
+                           id="password"
+                           th:field="*{password}"
+                           placeholder="Create a strong password"
+                           minlength="8"
+                           autocomplete="new-password"
+                           required>
+
+                    <i class="fa-regular fa-eye password-toggle"
+                       id="togglePassword"
+                       onclick="togglePasswordVisibility()"
+                       role="button"
+                       tabindex="0"
+                       aria-label="Show password">
+                    </i>
+
+                </div>
+
+            </div>
+
+            <!-- SUBMIT -->
+            <button type="submit" class="create-btn">
+                Create Account
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+        </form>
+
+        <!-- LOGIN LINK -->
+        <div class="login-link">
+            Already have an account?
+            <a th:href="@{/login}">Sign in</a>
+        </div>
+
+        <!-- SECURITY -->
+        <div class="security-note">
+            <i class="fa-solid fa-shield-halved"></i>
+            Your information is protected.
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        © 2026 Clientora. All Rights Reserved.
     </div>
 
 </div>
+
+<script>
+
+    // PASSWORD SHOW / HIDE
+
+    function togglePasswordVisibility() {
+
+        const password = document.getElementById("password");
+        const toggle = document.getElementById("togglePassword");
+
+        if (password.type === "password") {
+
+            password.type = "text";
+
+            toggle.classList.remove("fa-eye");
+            toggle.classList.add("fa-eye-slash");
+
+            toggle.setAttribute("aria-label", "Hide password");
+
+        } else {
+
+            password.type = "password";
+
+            toggle.classList.remove("fa-eye-slash");
+            toggle.classList.add("fa-eye");
+
+            toggle.setAttribute("aria-label", "Show password");
+
+        }
+
+    }
+
+    // KEYBOARD ACCESSIBILITY
+
+    document.getElementById("togglePassword")
+        .addEventListener("keydown", function(event) {
+
+            if (event.key === "Enter" || event.key === " ") {
+
+                event.preventDefault();
+                togglePasswordVisibility();
+
+            }
+
+        });
+
+    // THEME SUPPORT
+
+    (function () {
+
+        const savedTheme = localStorage.getItem("clientora-theme");
+
+        if (savedTheme === "dark" || savedTheme === "light") {
+
+            document.documentElement.setAttribute("data-theme", savedTheme);
+
+        } else {
+
+            document.documentElement.removeAttribute("data-theme");
+
+        }
+
+    })();
+
+</script>
 
 </body>
 </html>
